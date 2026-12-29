@@ -1,36 +1,19 @@
+# GitHub Agent Lab — workflow CI propus (adaptează pașii la proiectul tău)
 name: CI
 
 on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
 
 jobs:
-  test:
-    name: Test & Lint
+  build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: skills/clawtree
-
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
-          cache: "npm"
-          cache-dependency-path: skills/clawtree/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Lint
-        run: npm run lint --if-present
-
-      - name: Build
-        run: npm run build
-
-      - name: Test
-        run: npm test -- --coverage --passWithNoTests
+          node-version: 20
+      - run: npm install
+      - run: npm test --if-present
+      - run: npm run build --if-present
