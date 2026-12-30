@@ -8,15 +8,17 @@ export function loadTree(baseDir: string): TalentTree {
   const p = path.resolve(baseDir, TREE_FILE);
   if (!fs.existsSync(p)) return defaultTree();
   try {
-    return JSON.parse(fs.readFileSync(p, "utf8")) as TalentTree;
+    const content = fs.readFileSync(p, "utf8");
+    return JSON.parse(content) as TalentTree;
   } catch {
     return defaultTree();
   }
 }
 
 export function saveTree(baseDir: string, tree: TalentTree): void {
+  const p = path.resolve(baseDir, TREE_FILE);
   fs.writeFileSync(
-    path.resolve(baseDir, TREE_FILE),
+    p,
     JSON.stringify(tree, null, 2),
     "utf8"
   );
