@@ -11,7 +11,7 @@ export function loadTree(baseDir: string): TalentTree {
     const content = fs.readFileSync(p, "utf8");
     if (!content || content.trim() === "") return defaultTree();
     const parsed = JSON.parse(content);
-    if (!parsed || typeof parsed !== "object") return defaultTree();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return defaultTree();
     return parsed as TalentTree;
   } catch {
     return defaultTree();
