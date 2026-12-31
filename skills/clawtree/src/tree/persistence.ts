@@ -20,6 +20,10 @@ export function loadTree(baseDir: string): TalentTree {
 
 export function saveTree(baseDir: string, tree: TalentTree): void {
   const p = path.resolve(baseDir, TREE_FILE);
+  const dir = path.dirname(p);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
   fs.writeFileSync(
     p,
     JSON.stringify(tree, null, 2),
