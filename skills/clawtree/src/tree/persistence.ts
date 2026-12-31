@@ -10,7 +10,9 @@ export function loadTree(baseDir: string): TalentTree {
   try {
     const content = fs.readFileSync(p, "utf8");
     if (!content || content.trim() === "") return defaultTree();
-    return JSON.parse(content) as TalentTree;
+    const parsed = JSON.parse(content);
+    if (!parsed || typeof parsed !== "object") return defaultTree();
+    return parsed as TalentTree;
   } catch {
     return defaultTree();
   }
