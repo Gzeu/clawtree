@@ -24,9 +24,13 @@ export function saveTree(baseDir: string, tree: TalentTree): void {
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
   }
-  fs.writeFileSync(
-    p,
-    JSON.stringify(tree, null, 2),
-    "utf8"
-  );
+  try {
+    fs.writeFileSync(
+      p,
+      JSON.stringify(tree, null, 2),
+      "utf8"
+    );
+  } catch (err) {
+    console.error(`Failed to save talent tree to ${p}:`, err);
+  }
 }
